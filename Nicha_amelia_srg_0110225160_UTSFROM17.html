@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Upload Foto Mesjid</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+    }
+    .photo-section {
+      margin-top: 20px;
+    }
+    .photo-preview {
+      width: 300px;
+      height: 200px;
+      border: 1px solid #ccc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      background-color: #f9f9f9;
+    }
+    .photo-preview img {
+      max-width: 100%;
+      max-height: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Form Upload Foto Mesjid</h2>
+
+  <form id="uploadForm">
+    <label for="namaMesjid">Nama Mesjid:</label>
+    <select id="namaMesjid">
+      <option value="Mesjid NF">Mesjid NF</option>
+      <option value="Mesjid Al-Hikmah">Mesjid Al-Hikmah</option>
+      <option value="Mesjid Raya">Mesjid Raya</option>
+    </select>
+
+    <label for="judulFoto">Judul Foto:</label>
+    <input type="text" id="judulFoto" placeholder="Contoh: Tampak Depan">
+
+    <label for="keteranganFoto">Keterangan Foto:</label>
+    <textarea id="keteranganFoto" rows="3" placeholder="Deskripsi foto..."></textarea>
+
+    <label for="uploadFoto">Upload Foto:</label>
+    <input type="file" id="uploadFoto" accept="image/*">
+
+    <button type="button" onclick="previewFoto()">Upload Foto</button>
+  </form>
+
+  <div class="photo-section">
+    <h3>Tampak Depan</h3>
+    <div class="photo-preview" id="previewDepan">Belum ada foto</div>
+    <p id="descDepan">Deskripsi akan muncul di sini.</p>
+  </div>
+
+  <div class="photo-section">
+    <h3>Mimbar Mesjid</h3>
+    <div class="photo-preview" id="previewMimbar">Belum ada foto</div>
+    <p id="descMimbar">Deskripsi akan muncul di sini.</p>
+  </div>
+
+  <script>
+    function previewFoto() {
+      const fileInput = document.getElementById('uploadFoto');
+      const judul = document.getElementById('judulFoto').value.toLowerCase();
+      const keterangan = document.getElementById('keteranganFoto').value;
+      const file = fileInput.files[0];
+
+      if (!file) {
+        alert("Silakan pilih foto terlebih dahulu.");
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        if (judul.includes("depan")) {
+          document.getElementById('previewDepan').innerHTML = `<img src="${e.target.result}" alt="Tampak Depan">`;
+          document.getElementById('descDepan').textContent = keterangan;
+        } else if (judul.includes("mimbar")) {
+          document.getElementById('previewMimbar').innerHTML = `<img src="${e.target.result}" alt="Mimbar Mesjid">`;
+          document.getElementById('descMimbar').textContent = keterangan;
+        } else {
+          alert("Judul foto harus mengandung kata 'depan' atau 'mimbar'.");
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+  </script>
+
+</body>
+</html>
